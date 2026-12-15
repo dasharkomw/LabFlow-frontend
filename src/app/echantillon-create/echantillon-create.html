@@ -1,0 +1,25 @@
+<div class="page-header">
+  <h2>New echantillon</h2>
+  <button class="secondary" (click)="cancel()">← Back</button>
+</div>
+
+<div class="form">
+  <label>
+    Entry date
+    <input type="date" [(ngModel)]="newEchantillon().dateEntree" />
+  </label>
+
+  <label>
+    Client
+    <select [(ngModel)]="newEchantillon().client.codeClient">
+      @for (c of clients(); track c.codeClient) {
+      <option [value]="c.codeClient">{{ c.name }}</option>
+      }
+    </select>
+  </label>
+
+  <div class="actions">
+    <button (click)="create()">Create echantillon</button>
+    <button class="secondary" (click)="cancel()">Cancel</button>
+  </div>
+</div>

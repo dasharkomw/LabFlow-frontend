@@ -1,0 +1,41 @@
+<div class="page-header">
+  <h2>Clients</h2>
+  <button class="secondary" routerLink="/">← Dashboard</button>
+</div>
+
+<div class="toolbar">
+  <input [(ngModel)]="searchName" placeholder="Search by name" (input)="getByName()" />
+  <button class="push" routerLink="/client/create">+ Create client</button>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>City</th>
+    <th>Postal code</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  @for (c of clients(); track c.codeClient) {
+  <tr>
+    <td>{{ c.name }}</td>
+    <td>{{ c.tel }}</td>
+    <td>{{ c.villeClient }}</td>
+    <td>{{ c.cpClient }}</td>
+    <td>
+      <div class="row-actions">
+        <button class="secondary" (click)="goToUpdate(c.codeClient!)">Modify</button>
+        <button class="danger" (click)="delete(c.codeClient!)">Delete</button>
+      </div>
+    </td>
+  </tr>
+  }
+  </tbody>
+</table>
+
+@if (clients().length === 0) {
+<p class="empty">No clients found.</p>
+}

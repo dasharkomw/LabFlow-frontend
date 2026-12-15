@@ -1,0 +1,32 @@
+<div class="page-header">
+  <h2>Edit realiser</h2>
+</div>
+
+<div class="form">
+  <label>
+    Date
+    <input type="date" name="date" [(ngModel)]="newRealiser().dateRealisation" />
+  </label>
+
+  <label>
+    Echantillon
+    <select name="echantillon" [(ngModel)]="newRealiser().echantillon.codeEchantillon">
+      @for (e of echantillons(); track e.codeEchantillon) {
+      <option [ngValue]="e.codeEchantillon">{{ e.codeEchantillon }} - {{ e.clientName }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Analysis type
+    <select name="typeAnalyse" [(ngModel)]="newRealiser().typeAnalyse.refTypeAnalyse">
+      @for (t of typeAnalyses(); track t.refTypeAnalyse) {
+      <option [ngValue]="t.refTypeAnalyse">{{ t.refTypeAnalyse }} - {{t.typeAnalyse}}</option>
+      }
+    </select>
+  </label>
+
+  <div class="actions">
+    <button (click)="update()">Save changes</button>
+  </div>
+</div>

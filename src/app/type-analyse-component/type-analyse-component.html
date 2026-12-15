@@ -1,0 +1,41 @@
+<div class="page-header">
+  <h2>Analysis types</h2>
+  <button class="secondary" routerLink="/">← Dashboard</button>
+</div>
+
+<div class="toolbar">
+  <input [(ngModel)]="searchTypeAnalyse" placeholder="Search By Analysis type" (input)="getByTypeAnalyse()" />
+  <button class="push" routerLink="/type-analyse/create">+ Create Analysis type</button>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Type</th>
+    <th>Designation</th>
+    <th>Price</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  @for (t of typeAnalyses(); track t.refTypeAnalyse) {
+  <tr>
+    <td>{{ t.refTypeAnalyse }}</td>
+    <td>{{ t.typeAnalyse }}</td>
+    <td>{{ t.designation }}</td>
+    <td>{{ t.prixTypeAnalyse }}</td>
+    <td>
+      <div class="row-actions">
+        <button class="secondary" (click)="goToUpdate(t.refTypeAnalyse!)">Modify</button>
+        <button class="danger" (click)="delete(t.refTypeAnalyse!)">Delete</button>
+      </div>
+    </td>
+  </tr>
+  }
+  </tbody>
+</table>
+
+@if (typeAnalyses().length === 0) {
+<p class="empty">No Analysis type found.</p>
+}

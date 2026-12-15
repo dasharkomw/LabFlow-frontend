@@ -1,0 +1,37 @@
+.hero {
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: white;
+  border-radius: 16px;
+  padding: 44px 32px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 40px; font-weight: 600; }
+.hero h1 span { color: #5eead4; }
+.hero p { margin: 0; opacity: 0.9; font-size: 16px; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.menu-card {
+  display: block;
+  padding: 30px 22px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  transition: all 0.2s;
+}
+.menu-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--teal);
+  box-shadow: 0 12px 28px rgba(13, 148, 136, 0.18);
+}
+.menu-card .icon { display: block; font-size: 42px; margin-bottom: 10px; }
+.menu-card .name { display: block; font-size: 18px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.menu-card .desc { font-size: 13px; color: var(--muted); }

@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { TypeAnalyseComponent } from './type-analyse-component';
+
+describe('TypeAnalyseComponent', () => {
+  let component: TypeAnalyseComponent;
+  let fixture: ComponentFixture<TypeAnalyseComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [TypeAnalyseComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(TypeAnalyseComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

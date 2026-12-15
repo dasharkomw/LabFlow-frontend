@@ -1,0 +1,31 @@
+<div class="page-header">
+  <h2>New client</h2>
+  <button class="secondary" (click)="cancel()">← Back</button>
+</div>
+
+<div class="form">
+  <label>
+    Name
+    <input [(ngModel)]="newClient.name" placeholder="Name" />
+  </label>
+
+  <label>
+    Postal code
+    <input [(ngModel)]="newClient.cpClient" placeholder="Postal code" />
+  </label>
+
+  <label>
+    City
+    <input [(ngModel)]="newClient.villeClient" placeholder="City" />
+  </label>
+
+  <label>
+    Phone
+    <input [(ngModel)]="newClient.tel" placeholder="Phone" />
+  </label>
+
+  <div class="actions">
+    <button (click)="create()">Add client</button>
+    <button class="secondary" (click)="cancel()">Cancel</button>
+  </div>
+</div>

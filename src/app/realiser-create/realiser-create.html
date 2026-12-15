@@ -1,0 +1,36 @@
+<div class="page-header">
+  <h2>New realiser</h2>
+  <button class="secondary" (click)="cancel()">← Back</button>
+</div>
+
+<div class="form">
+  <label>
+    Date
+    <input type="date" name="dateRealisation" [(ngModel)]="newRealiser.dateRealisation" />
+  </label>
+
+  <label>
+    Echantillon
+    <select name="echantillon" [(ngModel)]="newRealiser.echantillon.codeEchantillon">
+      <option [ngValue]="0" disabled>Choose an echantillon</option>
+      @for (e of echantillons(); track e.codeEchantillon) {
+      <option [ngValue]="e.codeEchantillon">{{ e.codeEchantillon }} - {{ e.clientName }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Analysis type
+    <select name="typeAnalyse" [(ngModel)]="newRealiser.typeAnalyse.refTypeAnalyse">
+      <option [ngValue]="0" disabled>Choose a type</option>
+      @for (t of typeAnalyses(); track t.refTypeAnalyse) {
+      <option [ngValue]="t.refTypeAnalyse">{{ t.refTypeAnalyse }} - {{ t.typeAnalyse }}</option>
+      }
+    </select>
+  </label>
+
+  <div class="actions">
+    <button (click)="create()">Create</button>
+    <button class="secondary" (click)="cancel()">Cancel</button>
+  </div>
+</div>

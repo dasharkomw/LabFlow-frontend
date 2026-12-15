@@ -1,0 +1,41 @@
+<div class="page-header">
+  <h2>Realisers</h2>
+  <button class="secondary" routerLink="/">← Dashboard</button>
+</div>
+
+<div class="toolbar">
+  <input [(ngModel)]="searchName" placeholder="Search realisation by client name" (input)="getByClientName()" />
+  <button class="push" routerLink="/realiser/create">+ Create realisation</button>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Echantillon</th>
+    <th>Analysis type</th>
+    <th>Date realisation</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  @for (r of realisers(); track r.id) {
+  <tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.codeEchantillon }} - {{ r.clientName }}</td>
+    <td>{{ r.refTypeAnalyse }} - {{ r.typeAnalyse }}</td>
+    <td>{{ r.dateRealisation || '—' }}</td>
+    <td>
+      <div class="row-actions">
+        <button class="secondary" (click)="goToUpdate(r.id!)">Update</button>
+        <button class="danger" (click)="delete(r.id!)">Delete</button>
+      </div>
+    </td>
+  </tr>
+  }
+  </tbody>
+</table>
+
+@if (realisers().length === 0) {
+<p class="empty">No realisations found.</p>
+}

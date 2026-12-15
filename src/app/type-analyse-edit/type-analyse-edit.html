@@ -1,0 +1,24 @@
+<div class="page-header">
+  <h2>Edit Analysis type</h2>
+</div>
+
+<div class="form">
+  <label>
+    Designation
+    <input [(ngModel)]="typeAnalyse().designation" placeholder="Designation" />
+  </label>
+
+  <label>
+    Analysis type
+    <input [(ngModel)]="typeAnalyse().typeAnalyse" placeholder="Analysis type" />
+  </label>
+
+  <label>
+    Price
+    <input type="number" [(ngModel)]="typeAnalyse().prixTypeAnalyse" placeholder="Price" />
+  </label>
+
+  <div class="actions">
+    <button (click)="update()">Save changes</button>
+  </div>
+</div>

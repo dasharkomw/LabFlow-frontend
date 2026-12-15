@@ -1,0 +1,19 @@
+<div class="page-header">
+  <h2>Edit echantillon</h2>
+</div>
+
+<div class="form">
+  <label>
+    Entry date
+    <input type="date" [(ngModel)]="newEchantillon().dateEntree" />
+  </label>
+
+  <label>
+    Client ID
+    <input type="number" [(ngModel)]="newEchantillon().client.codeClient" />
+  </label>
+
+  <div class="actions">
+    <button (click)="update()">Save changes</button>
+  </div>
+</div>

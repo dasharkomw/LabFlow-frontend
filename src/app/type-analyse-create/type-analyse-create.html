@@ -1,0 +1,26 @@
+<div class="page-header">
+  <h2>New Analysis type</h2>
+  <button class="secondary" (click)="cancel()">← Back</button>
+</div>
+
+<div class="form">
+  <label>
+    Designation
+    <input [(ngModel)]="newTypeAnalyse.designation" placeholder="Designation" />
+  </label>
+
+  <label>
+    Analysis type
+    <input [(ngModel)]="newTypeAnalyse.typeAnalyse" placeholder="Analysis type" />
+  </label>
+
+  <label>
+    Price
+    <input type="number" [(ngModel)]="newTypeAnalyse.prixTypeAnalyse" placeholder="Price" />
+  </label>
+
+  <div class="actions">
+    <button (click)="create()">Add Analysis type</button>
+    <button class="secondary" (click)="cancel()">Cancel</button>
+  </div>
+</div>

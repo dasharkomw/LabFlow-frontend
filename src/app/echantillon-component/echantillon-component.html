@@ -1,0 +1,39 @@
+<div class="page-header">
+  <h2>Echantillons</h2>
+  <button class="secondary" routerLink="/">← Dashboard</button>
+</div>
+
+<div class="toolbar">
+  <input [(ngModel)]="searchName" placeholder="Search by Client name" (input)="getByClientName()" />
+  <button class="push" routerLink="/echantillon/create">+ Create echantillon</button>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Entry date</th>
+    <th>Client</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  @for (e of echantillons(); track e.codeEchantillon) {
+  <tr>
+    <td>{{ e.codeEchantillon }}</td>
+    <td>{{ e.dateEntree || '—' }}</td>
+    <td>{{ e.clientName }}</td>
+    <td>
+      <div class="row-actions">
+        <button class="secondary" (click)="goToUpdate(e.codeEchantillon!)">Update</button>
+        <button class="danger" (click)="delete(e.codeEchantillon!)">Delete</button>
+      </div>
+    </td>
+  </tr>
+  }
+  </tbody>
+</table>
+
+@if (echantillons().length === 0) {
+<p class="empty">No echantillons found.</p>
+}

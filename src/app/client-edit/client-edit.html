@@ -1,0 +1,29 @@
+<div class="page-header">
+  <h2>Edit client</h2>
+</div>
+
+<div class="form">
+  <label>
+    Name
+    <input [(ngModel)]="client().name" placeholder="Name" />
+  </label>
+
+  <label>
+    Postal code
+    <input [(ngModel)]="client().cpClient" placeholder="Postal code" />
+  </label>
+
+  <label>
+    City
+    <input [(ngModel)]="client().villeClient" placeholder="City" />
+  </label>
+
+  <label>
+    Phone
+    <input [(ngModel)]="client().tel" placeholder="Phone" />
+  </label>
+
+  <div class="actions">
+    <button (click)="update()">Save changes</button>
+  </div>
+</div>
