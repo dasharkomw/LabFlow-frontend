@@ -17,7 +17,17 @@ Angular front end for LabFlow, a laboratory management app: clients, samples, an
 3. Run `ng serve` and open http://localhost:4200.
 
 ## Screenshots
-Add screenshots here.
+
+### Dashboard
+<img width="1917" height="907" alt="Capture 1" src="https://github.com/user-attachments/assets/754e0f05-7ac7-48a3-81e3-e65d60484bd4" />
+
+### Clients list
+<img width="1917" height="915" alt="capture 2" src="https://github.com/user-attachments/assets/a055e15e-77d3-40dc-9fb6-22a56de7c14b" />
+
+### Create form
+<img width="1917" height="911" alt="capture 3" src="https://github.com/user-attachments/assets/869a1300-162a-4aae-817f-07494e748ec7" />
+
+
 
 ## Author
 Omar, engineering student. Open to PFE internship opportunities.
